@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Pet Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <p class="logo">🐾 MUNDO PET</p>
+        <h1>Sua agenda</h1>
+        <p class="subtitle">Aqui você pode ver todos os clientes e serviços agendados para hoje.</p>
+      </div>
+
+      <input type="date" id="selectedDate" class="date-input">
+    </header>
+
+    <section class="schedule-section">
+      <div class="period-card">
+        <div class="period-header">
+          <div class="period-title">
+            <span class="period-icon">🌤️</span>
+            <strong>Manhã</strong>
+          </div>
+          <span>09h-12h</span>
+        </div>
+        <div id="morningList" class="appointments-list"></div>
+      </div>
+
+      <div class="period-card">
+        <div class="period-header">
+          <div class="period-title">
+            <span class="period-icon">☀️</span>
+            <strong>Tarde</strong>
+          </div>
+          <span>13h-18h</span>
+        </div>
+        <div id="afternoonList" class="appointments-list"></div>
+      </div>
+
+      <div class="period-card">
+        <div class="period-header">
+          <div class="period-title">
+            <span class="period-icon">🌙</span>
+            <strong>Noite</strong>
+          </div>
+          <span>19h-21h</span>
+        </div>
+        <div id="nightList" class="appointments-list"></div>
+      </div>
+    </section>
+
+    <button id="openModalBtn" class="new-btn">Novo agendamento</button>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Agende um atendimento</h2>
+        <button id="closeModalBtn" class="close-btn">✖</button>
+      </div>
+
+      <form id="appointmentForm" novalidate>
+        <div class="form-group">
+          <label for="tutorName">Nome do tutor</label>
+          <input type="text" id="tutorName">
+          <small class="error-text" id="errorTutor"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="petName">Nome do pet</label>
+          <input type="text" id="petName">
+          <small class="error-text" id="errorPet"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Telefone</label>
+          <input type="tel" id="phone" placeholder="(00) 00000-0000">
+          <small class="error-text" id="errorPhone"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="service">Descrição do serviço</label>
+          <input type="text" id="service">
+          <small class="error-text" id="errorService"></small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="appointmentDate">Data</label>
+            <input type="date" id="appointmentDate">
+            <small class="error-text" id="errorDate"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="appointmentTime">Hora</label>
+            <input type="time" id="appointmentTime">
+            <small class="error-text" id="errorTime"></small>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Agendar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
